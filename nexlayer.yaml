@@ -1,0 +1,25 @@
+application:
+  name: revolt
+  pods:
+  - name: app
+    image: ghcr.io/revoltchat/self-hosted:latest
+    path: /
+    servicePorts:
+    - 3001
+    vars:
+      REVOLT_APP_URL: "https://relaxed-weasel-revolt.cloud.nexlayer.ai"
+      REVOLT_PUBLIC_URL: "https://relaxed-weasel-revolt.cloud.nexlayer.ai/api"
+      MONGODB: "mongodb://mongo.pod:27017/revolt"
+      REDIS_URI: "redis://redis.pod:6379"
+  - name: mongo
+    image: mongo:6
+    servicePorts:
+    - 27017
+    volumes:
+    - name: revolt-mongo
+      mountPath: /data/db
+      size: 10Gi
+  - name: redis
+    image: redis:7-alpine
+    servicePorts:
+    - 6379
