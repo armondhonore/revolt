@@ -24,7 +24,7 @@ application:
       ROCKET_ADDRESS: "0.0.0.0"
       ROCKET_PORT: "14702"
   - name: mongo
-    image: mongo:6
+    image: mirror.gcr.io/library/mongo:6
     servicePorts:
     - 27017
     volumes:
@@ -32,6 +32,6 @@ application:
       mountPath: /data/db
       size: 10Gi
   - name: redis
-    image: redis:7-alpine
+    image: mirror.gcr.io/library/redis:7-alpine
     servicePorts:
     - 6379
