@@ -2,15 +2,27 @@ application:
   name: revolt
   pods:
   - name: app
-    image: ghcr.io/revoltchat/self-hosted:latest
+    image: ghcr.io/revoltchat/client:latest
     path: /
     servicePorts:
-    - 3001
+    - 5000
     vars:
+      REVOLT_PUBLIC_URL: "https://relaxed-weasel-revolt.cloud.nexlayer.ai/api"
+      VITE_API_URL: "https://relaxed-weasel-revolt.cloud.nexlayer.ai/api"
+  - name: server
+    image: ghcr.io/revoltchat/server:latest
+    servicePorts:
+    - 14702
+    vars:
+      MONGODB: "mongodb://revolt-mongo.pod:27017/revolt"
+      REDIS_URI: "redis://revolt-redis.pod:6379"
       REVOLT_APP_URL: "https://relaxed-weasel-revolt.cloud.nexlayer.ai"
       REVOLT_PUBLIC_URL: "https://relaxed-weasel-revolt.cloud.nexlayer.ai/api"
-      MONGODB: "mongodb://mongo.pod:27017/revolt"
-      REDIS_URI: "redis://redis.pod:6379"
+      REVOLT_EXTERNAL_WS_URL: "wss://relaxed-weasel-revolt.cloud.nexlayer.ai/ws"
+      REVOLT_UNSAFE_NO_CAPTCHA: "1"
+      REVOLT_UNSAFE_NO_EMAIL: "1"
+      ROCKET_ADDRESS: "0.0.0.0"
+      ROCKET_PORT: "14702"
   - name: mongo
     image: mongo:6
     servicePorts:
